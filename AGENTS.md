@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- `src/domain/` holds pure TypeScript business rules (no React, no DOM, no browser APIs). Why: it must port to Lynx unchanged.
+- `src/data/` holds demo data only; `src/state/` holds the app store and actions. Screens call actions, never mutate state directly. Why: one place to swap in real storage and sync later.
+- `src/components/oyo/` is the shared presentation library (Screen, BottomNav, headers, tiles, sheets, Money). New screens compose it instead of restyling. Why: about 160 screens share one look.
+- Each phone screen is one flat route file in `src/routes/` built with `<Screen>`. Why: one file per screen maps directly to a Lynx page.
+- Entries whose screen is not built yet call `comingSoon()`. Why: never fake a feature.
+- Amounts render through `<Money>` and `formatAmount` with Latin digits. Why: consistent numbers across screens.

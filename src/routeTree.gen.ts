@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CustomizeRouteImport } from './routes/customize'
+import { Route as PaymentRouteImport } from './routes/payment'
+import { Route as PosRouteImport } from './routes/pos'
+import { Route as ProductSearchRouteImport } from './routes/product-search'
+import { Route as QuickRouteImport } from './routes/quick'
+import { Route as ReceiptRouteImport } from './routes/receipt'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TransactionsRouteImport } from './routes/transactions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomizeRoute = CustomizeRouteImport.update({
+  id: '/customize',
+  path: '/customize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentRoute = PaymentRouteImport.update({
+  id: '/payment',
+  path: '/payment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PosRoute = PosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSearchRoute = ProductSearchRouteImport.update({
+  id: '/product-search',
+  path: '/product-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuickRoute = QuickRouteImport.update({
+  id: '/quick',
+  path: '/quick',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceiptRoute = ReceiptRouteImport.update({
+  id: '/receipt',
+  path: '/receipt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransactionsRoute = TransactionsRouteImport.update({
+  id: '/transactions',
+  path: '/transactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/customize': typeof CustomizeRoute
+  '/payment': typeof PaymentRoute
+  '/pos': typeof PosRoute
+  '/product-search': typeof ProductSearchRoute
+  '/quick': typeof QuickRoute
+  '/receipt': typeof ReceiptRoute
+  '/services': typeof ServicesRoute
+  '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/customize': typeof CustomizeRoute
+  '/payment': typeof PaymentRoute
+  '/pos': typeof PosRoute
+  '/product-search': typeof ProductSearchRoute
+  '/quick': typeof QuickRoute
+  '/receipt': typeof ReceiptRoute
+  '/services': typeof ServicesRoute
+  '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/customize': typeof CustomizeRoute
+  '/payment': typeof PaymentRoute
+  '/pos': typeof PosRoute
+  '/product-search': typeof ProductSearchRoute
+  '/quick': typeof QuickRoute
+  '/receipt': typeof ReceiptRoute
+  '/services': typeof ServicesRoute
+  '/transactions': typeof TransactionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cart'
+    | '/customize'
+    | '/payment'
+    | '/pos'
+    | '/product-search'
+    | '/quick'
+    | '/receipt'
+    | '/services'
+    | '/transactions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cart'
+    | '/customize'
+    | '/payment'
+    | '/pos'
+    | '/product-search'
+    | '/quick'
+    | '/receipt'
+    | '/services'
+    | '/transactions'
+  id:
+    | '__root__'
+    | '/'
+    | '/cart'
+    | '/customize'
+    | '/payment'
+    | '/pos'
+    | '/product-search'
+    | '/quick'
+    | '/receipt'
+    | '/services'
+    | '/transactions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CartRoute: typeof CartRoute
+  CustomizeRoute: typeof CustomizeRoute
+  PaymentRoute: typeof PaymentRoute
+  PosRoute: typeof PosRoute
+  ProductSearchRoute: typeof ProductSearchRoute
+  QuickRoute: typeof QuickRoute
+  ReceiptRoute: typeof ReceiptRoute
+  ServicesRoute: typeof ServicesRoute
+  TransactionsRoute: typeof TransactionsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customize': {
+      id: '/customize'
+      path: '/customize'
+      fullPath: '/customize'
+      preLoaderRoute: typeof CustomizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment': {
+      id: '/payment'
+      path: '/payment'
+      fullPath: '/payment'
+      preLoaderRoute: typeof PaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pos': {
+      id: '/pos'
+      path: '/pos'
+      fullPath: '/pos'
+      preLoaderRoute: typeof PosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product-search': {
+      id: '/product-search'
+      path: '/product-search'
+      fullPath: '/product-search'
+      preLoaderRoute: typeof ProductSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quick': {
+      id: '/quick'
+      path: '/quick'
+      fullPath: '/quick'
+      preLoaderRoute: typeof QuickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receipt': {
+      id: '/receipt'
+      path: '/receipt'
+      fullPath: '/receipt'
+      preLoaderRoute: typeof ReceiptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transactions': {
+      id: '/transactions'
+      path: '/transactions'
+      fullPath: '/transactions'
+      preLoaderRoute: typeof TransactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CartRoute: CartRoute,
+  CustomizeRoute: CustomizeRoute,
+  PaymentRoute: PaymentRoute,
+  PosRoute: PosRoute,
+  ProductSearchRoute: ProductSearchRoute,
+  QuickRoute: QuickRoute,
+  ReceiptRoute: ReceiptRoute,
+  ServicesRoute: ServicesRoute,
+  TransactionsRoute: TransactionsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
