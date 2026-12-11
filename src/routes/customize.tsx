@@ -88,6 +88,7 @@ function Customize() {
   return (
     <Screen
       activeTab="home"
+      footerMode="flow"
       header={<PageHeader back title="تخصيص الخدمات الرئيسية" subtitle={`اختر حتى ${MAX_HOME_SERVICES} خدمات تظهر في الرئيسية`} />}
       footer={
         <>

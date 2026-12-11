@@ -2,21 +2,32 @@ import type { ReactNode } from "react";
 
 import { BottomNav, type NavTab } from "./BottomNav";
 
-/** Phone screen frame: fixed header, scrolling body, optional sticky footer, bottom nav. */
+/**
+ * Phone screen frame. The whole page scrolls, so nothing is cut off on short
+ * screens; only the bottom nav (and a pinned footer) stay in view.
+ */
 export function Screen(props: {
   header: ReactNode;
   children: ReactNode;
   footer?: ReactNode;
+  /** Pinned keeps the footer above the nav; flow places it after the content. */
+  footerMode?: "pinned" | "flow";
   activeTab: NavTab;
 }) {
+  const pinned = props.footerMode !== "flow";
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
-      <div className="shrink-0">{props.header}</div>
-      <main className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pb-6">{props.children}</main>
-      {props.footer ? (
-        <div className="no-print shrink-0 space-y-2 px-4 pb-2 pt-2">{props.footer}</div>
-      ) : null}
-      <BottomNav active={props.activeTab} />
+    <div className="flex min-h-dvh flex-col">
+      {props.header}
+      <main className="flex-1 px-4 pb-6">
+        {props.children}
+        {props.footer && !pinned ? <div className="no-print mt-5 space-y-2">{props.footer}</div> : null}
+      </main>
+      <div className="no-print sticky bottom-0 z-10">
+        {props.footer && pinned ? (
+          <div className="space-y-2 bg-background px-4 pb-2 pt-2">{props.footer}</div>
+        ) : null}
+        <BottomNav active={props.activeTab} />
+      </div>
     </div>
   );
 }

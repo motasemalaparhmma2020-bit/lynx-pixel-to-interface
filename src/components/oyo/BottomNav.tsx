@@ -26,7 +26,7 @@ function Item(props: { icon: ReactNode; label: string }) {
 /** The unified bottom navigation used by every screen. */
 export function BottomNav({ active }: { active: NavTab }) {
   return (
-    <nav className="no-print relative z-10 flex shrink-0 items-end rounded-t-3xl bg-card px-2 pb-1 shadow-card">
+    <nav className="relative flex items-end rounded-t-3xl bg-card px-2 pb-1 shadow-card">
       <Link to="/" className={itemClass(active === "home")}>
         <Item icon={<House className="size-6" />} label="الرئيسية" />
       </Link>
