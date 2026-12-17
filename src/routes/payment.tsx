@@ -38,7 +38,7 @@ function Payment() {
   const navigate = useNavigate();
   const cart = useAppState((s) => s.cart);
   const totals = cartTotals(cart, priceOf);
-  const [customerId, setCustomerId] = useState(CASH_CUSTOMER_ID);
+  const [customerId, setCustomerId] = useState(() => getState().saleCustomerId);
   const [method, setMethod] = useState<PaymentMethod>("cash");
   const [paidDraft, setPaidDraft] = useState<string | null>(null);
   const [customerOpen, setCustomerOpen] = useState(false);

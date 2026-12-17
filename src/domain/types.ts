@@ -21,7 +21,7 @@ export type PaymentMethod = "cash" | "credit" | "wallet";
 /** Offline-first lifecycle of an operation. */
 export type SyncStatus = "local" | "pending" | "sent" | "confirmed";
 
-export type Customer = { id: string; name: string; phone?: string };
+export type Customer = { id: string; name: string; phone?: string; /** Amount the customer owes. */ balance?: number };
 
 export type InvoiceLine = { name: string; qty: number; price: number; total: number };
 

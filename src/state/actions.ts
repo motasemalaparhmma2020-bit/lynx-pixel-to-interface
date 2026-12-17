@@ -1,6 +1,8 @@
 import { PRODUCTS } from "@/data/demo";
+import type { BusinessProfile } from "@/domain/business";
 import { addToCart, emptyCart, removeLine, setDiscount, setQty } from "@/domain/cart";
 import { createInvoice } from "@/domain/invoice";
+import { CASH_CUSTOMER_ID } from "@/domain/payment";
 import type { ServiceId } from "@/domain/services";
 import type { Invoice, PaymentMethod } from "@/domain/types";
 
@@ -28,7 +30,7 @@ export function confirmSale(input: {
     seq: s.invoiceSeq,
     now: new Date(),
   });
-  setState({ lastInvoice: invoice, invoiceSeq: s.invoiceSeq + 1, cart: emptyCart });
+  setState({ lastInvoice: invoice, invoiceSeq: s.invoiceSeq + 1, cart: emptyCart, saleCustomerId: CASH_CUSTOMER_ID });
   return invoice;
 }
 
@@ -40,4 +42,12 @@ export function toggleFavorite(id: string) {
   setState({
     favorites: favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id],
   });
+}
+
+export const setSaleCustomer = (id: string) => setState({ saleCustomerId: id });
+export const saveBusiness = (profile: BusinessProfile) => setState({ business: profile });
+
+export function markNoticesRead(ids: string[]) {
+  const { readNotices } = getState();
+  setState({ readNotices: [...new Set([...readNotices, ...ids])] });
 }

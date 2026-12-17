@@ -3,7 +3,9 @@
 import { useSyncExternalStore } from "react";
 
 import { FIRST_INVOICE_SEQ } from "@/data/demo";
+import type { BusinessProfile } from "@/domain/business";
 import { emptyCart } from "@/domain/cart";
+import { CASH_CUSTOMER_ID } from "@/domain/payment";
 import { DEFAULT_HOME_SERVICES, type ServiceId } from "@/domain/services";
 import type { Cart, Invoice } from "@/domain/types";
 
@@ -14,6 +16,11 @@ export type AppState = {
   homeServices: ServiceId[];
   favorites: string[];
   branchId: string;
+  /** Ids of notifications the user has read. */
+  readNotices: string[];
+  business: BusinessProfile | null;
+  /** Customer picked for the sale in progress. */
+  saleCustomerId: string;
 };
 
 const STORAGE_KEY = "oyo-demo-v1";
@@ -25,6 +32,9 @@ const initialState: AppState = {
   homeServices: DEFAULT_HOME_SERVICES,
   favorites: [],
   branchId: "main",
+  readNotices: [],
+  business: null,
+  saleCustomerId: CASH_CUSTOMER_ID,
 };
 
 let state = initialState;

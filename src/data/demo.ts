@@ -8,6 +8,7 @@ import rice from "@/assets/products/rice.webp.asset.json";
 import sugarCubes from "@/assets/products/sugar-cubes.webp.asset.json";
 import sugar from "@/assets/products/sugar.webp.asset.json";
 import tea from "@/assets/products/tea.webp.asset.json";
+import type { Notice } from "@/domain/notifications";
 import type { CategoryId, Customer, Product, Txn } from "@/domain/types";
 
 export const STORE_NAME = "بقالة الهدى التجارية";
@@ -43,9 +44,10 @@ export const priceOf = (id: string) => productById.get(id)?.price ?? 0;
 
 export const CUSTOMERS: Customer[] = [
   { id: "cash", name: "عميل نقدي" },
-  { id: "c1", name: "شركة اليمامة", phone: "777 100 200" },
-  { id: "c2", name: "مؤسسة نخبة التجزئة", phone: "771 300 400" },
-  { id: "c3", name: "أحمد صالح", phone: "733 500 600" },
+  { id: "c1", name: "مؤسسة الريان التجارية", phone: "+967 777 123 456", balance: 328500 },
+  { id: "c2", name: "سوبرماركت المدينة", phone: "+967 770 444 889", balance: 75000 },
+  { id: "c3", name: "بقالة الخير", phone: "+967 733 998 776", balance: 12800 },
+  { id: "c4", name: "مؤسسة السهم للتوزيع", phone: "+967 712 555 101", balance: 0 },
 ];
 
 export const OPENING_BALANCE = 17750;
@@ -71,3 +73,37 @@ export const DASHBOARD = {
 };
 
 export const FIRST_INVOICE_SEQ = 10459;
+
+export const DEMO_USER = "أحمد العتيبي";
+
+/** Daily sales for the seven days ending on DEMO_TODAY; the last day equals DASHBOARD.salesToday. */
+export const WEEK_SALES = [
+  { day: "2026-12-04", total: 9800 },
+  { day: "2026-12-05", total: 12400 },
+  { day: "2026-12-06", total: 10100 },
+  { day: "2026-12-07", total: 13900 },
+  { day: "2026-12-08", total: 16200 },
+  { day: "2026-12-09", total: 16473 },
+  { day: "2026-12-10", total: 18450 },
+];
+
+export const FINANCE_TODAY = {
+  expenses: 4300,
+  expensesChange: 7.2,
+  netProfit: 2950,
+  netProfitChange: 18.9,
+  weekSalesChange: 12,
+};
+
+export const STOCK_SUMMARY = { value: 128750, itemCount: 384, availableCount: 300 };
+
+export const NOTICES: Notice[] = [
+  { id: "n1", kind: "stock", title: "انخفاض في مخزون المنتجات", body: "هناك (3) منتجات وصلت إلى حد إعادة الطلب.", minutesAgo: 5, read: false },
+  { id: "n2", kind: "sales", title: "فاتورة مبيعات جديدة", body: "تم إنشاء فاتورة رقم #10458 بمبلغ 1,250 ريال للعميل: أحمد السالمي.", minutesAgo: 12, read: false },
+  { id: "n3", kind: "sync", title: "فشل في المزامنة", body: "تعذّر مزامنة البيانات مع الفرع الرئيسي. سيتم إعادة المحاولة تلقائياً.", minutesAgo: 25, read: false },
+  { id: "n4", kind: "backup", title: "اكتملت النسخة الاحتياطية", body: "تم رفع نسخة احتياطية إلى Google Drive بنجاح. حجم النسخة: 24.8 MB.", minutesAgo: 60, read: true },
+  { id: "n5", kind: "expiry", title: "تنبيه صلاحية منتج", body: "سينتهي صلاحية (2) منتج خلال 7 أيام.", minutesAgo: 120, read: true },
+];
+
+export const BUSINESS_TYPES = ["تجارة تجزئة وجملة", "بقالة", "سوبر ماركت", "بلاستيك وتغليف", "مخبز وحلويات", "عطارة وبهارات"];
+export const CURRENCIES = ["الريال اليمني (YER)", "الريال السعودي (SAR)", "الدولار الأمريكي (USD)"];

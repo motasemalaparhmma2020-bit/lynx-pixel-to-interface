@@ -38,7 +38,7 @@ function Cart() {
       activeTab="sales"
       header={<BlueHeader title="سلة المبيعات" icon={<ShoppingCart className="size-7" />} />}
       footer={
-        <BigButton disabled={empty} onClick={() => void navigate({ to: "/payment" })}>
+        <BigButton disabled={empty} onClick={() => void navigate({ to: "/customer" })}>
           <ArrowLeft className="size-5" />
           متابعة
         </BigButton>

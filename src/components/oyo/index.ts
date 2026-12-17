@@ -7,6 +7,7 @@ export * from "./Logo";
 export * from "./Primitives";
 export * from "./QtyStepper";
 export * from "./Screen";
+export * from "./Stepper";
 export * from "./serviceIcons";
 export * from "./SyncStatus";
 export * from "./Tiles";

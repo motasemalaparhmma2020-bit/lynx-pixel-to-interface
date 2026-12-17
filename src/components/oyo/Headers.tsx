@@ -36,6 +36,7 @@ export function PageHeader(props: {
   children?: ReactNode;
 }) {
   const goBack = useBack();
+  const router = useRouter();
   return (
     <header className="px-4 pb-3 pt-4">
       <div className="flex items-start justify-between gap-3">
@@ -58,7 +59,7 @@ export function PageHeader(props: {
               <IconButton label="الدعم" onClick={() => comingSoon("الدعم")}>
                 <Headset className="size-5" />
               </IconButton>
-              <IconButton label="الإشعارات" onClick={() => comingSoon("الإشعارات")}>
+              <IconButton label="الإشعارات" onClick={() => void router.navigate({ to: "/notifications" })}>
                 <Bell className="size-5" />
               </IconButton>
             </div>

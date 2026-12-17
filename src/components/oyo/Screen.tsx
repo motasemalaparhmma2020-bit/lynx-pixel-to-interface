@@ -12,7 +12,8 @@ export function Screen(props: {
   footer?: ReactNode;
   /** Pinned keeps the footer above the nav; flow places it after the content. */
   footerMode?: "pinned" | "flow";
-  activeTab: NavTab;
+  /** Leave out for screens without the bottom navigation. */
+  activeTab?: NavTab;
 }) {
   const pinned = props.footerMode !== "flow";
   return (
@@ -26,7 +27,7 @@ export function Screen(props: {
         {props.footer && pinned ? (
           <div className="space-y-2 bg-background px-4 pb-2 pt-2">{props.footer}</div>
         ) : null}
-        <BottomNav active={props.activeTab} />
+        {props.activeTab ? <BottomNav active={props.activeTab} /> : null}
       </div>
     </div>
   );

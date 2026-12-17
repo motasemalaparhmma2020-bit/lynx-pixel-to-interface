@@ -31,6 +31,7 @@ function Home() {
   const navigate = useNavigate();
   const homeServices = useAppState((s) => s.homeServices);
   const branchId = useAppState((s) => s.branchId);
+  const business = useAppState((s) => s.business);
   const [sheet, setSheet] = useState<"branch" | "sync" | null>(null);
   const branch = BRANCHES.find((b) => b.id === branchId) ?? BRANCHES[0];
 
@@ -51,7 +52,7 @@ function Home() {
               onClick={() => setSheet("branch")}
               className="flex items-center gap-1 text-base font-medium text-foreground"
             >
-              {STORE_NAME}
+              {business?.name ?? STORE_NAME}
               <ChevronDown className="size-4" />
             </button>
           }
@@ -109,7 +110,7 @@ function Home() {
         </div>
       </section>
 
-      <button type="button" onClick={() => comingSoon("أداء المتجر")} className="mt-3 block w-full text-start">
+      <button type="button" onClick={() => void navigate({ to: "/dashboard" })} className="mt-3 block w-full text-start">
         <Panel className="flex items-center gap-3 p-4">
           <div className="min-w-0 flex-1">
             <div className="text-lg font-bold">أداء متجرك هذا الأسبوع</div>

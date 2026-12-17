@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { addToCart, cartTotals, emptyCart, setDiscount, setQty } from "@/domain/cart";
+import { discountAmount } from "@/domain/discount";
+import { applyRead, noticeCounts, type Notice } from "@/domain/notifications";
 import { validatePayment } from "@/domain/payment";
 import { DEFAULT_HOME_SERVICES, toggleHomeService } from "@/domain/services";
+import { percentChange } from "@/domain/stats";
 import { withBalances } from "@/domain/transactions";
 import type { Txn } from "@/domain/types";
 
@@ -66,5 +69,38 @@ describe("transactions", () => {
     const [newest, oldest] = withBalances(txns, 17750);
     expect(oldest?.balanceAfter).toBe(17150);
     expect(newest?.balanceAfter).toBe(22150);
+  });
+});
+
+describe("discount", () => {
+  it("takes 5% of 95,000 as 4,750, leaving 90,250", () => {
+    const amount = discountAmount(95000, "percent", 5);
+    expect(amount).toBe(4750);
+    expect(95000 - amount).toBe(90250);
+  });
+
+  it("never discounts more than the subtotal", () => {
+    expect(discountAmount(1000, "fixed", 5000)).toBe(1000);
+    expect(discountAmount(1000, "percent", 250)).toBe(1000);
+  });
+});
+
+describe("notifications", () => {
+  const notice = (id: string, read: boolean): Notice => ({ id, kind: "stock", title: "", body: "", minutesAgo: 1, read });
+  const list = [notice("a", false), notice("b", false), notice("c", false), notice("d", true), notice("e", true)];
+
+  it("counts 5 notices as 3 unread and 2 read", () => {
+    expect(noticeCounts(list)).toEqual({ total: 5, unread: 3, read: 2 });
+  });
+
+  it("leaves nothing unread after marking all as read", () => {
+    const all = applyRead(list, list.map((n) => n.id));
+    expect(noticeCounts(all)).toEqual({ total: 5, unread: 0, read: 5 });
+  });
+});
+
+describe("stats", () => {
+  it("reports today's 18,450 against yesterday's 16,473 as +12%", () => {
+    expect(percentChange(18450, 16473)).toBe(12);
   });
 });
