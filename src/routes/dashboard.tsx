@@ -63,7 +63,7 @@ function SalesChart() {
     <svg
       viewBox={`0 0 ${CHART.w} ${CHART.h}`}
       className="mt-2 w-full text-primary"
-      dir="ltr"
+      style={{ direction: "ltr" }}
       role="img"
       aria-label="رسم خطي لمبيعات آخر سبعة أيام"
     >

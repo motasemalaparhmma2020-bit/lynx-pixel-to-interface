@@ -12,7 +12,7 @@ import { CASH_CUSTOMER_ID, changeDue, defaultPaid, remainingDue, validatePayment
 import type { PaymentMethod } from "@/domain/types";
 import { cn } from "@/lib/utils";
 import { confirmSale } from "@/state/actions";
-import { useAppState } from "@/state/store";
+import { getState, useAppState } from "@/state/store";
 
 export const Route = createFileRoute("/payment")({
   head: () => ({
