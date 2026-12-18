@@ -20,8 +20,10 @@ import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as PosRouteImport } from './routes/pos'
 import { Route as ProductSearchRouteImport } from './routes/product-search'
+import { Route as PurchaseInvoiceRouteImport } from './routes/purchase-invoice'
 import { Route as QuickRouteImport } from './routes/quick'
 import { Route as ReceiptRouteImport } from './routes/receipt'
+import { Route as SaleInvoiceRouteImport } from './routes/sale-invoice'
 import { Route as SectionsRouteImport } from './routes/sections'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SplashRouteImport } from './routes/splash'
@@ -82,6 +84,11 @@ const ProductSearchRoute = ProductSearchRouteImport.update({
   path: '/product-search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PurchaseInvoiceRoute = PurchaseInvoiceRouteImport.update({
+  id: '/purchase-invoice',
+  path: '/purchase-invoice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuickRoute = QuickRouteImport.update({
   id: '/quick',
   path: '/quick',
@@ -90,6 +97,11 @@ const QuickRoute = QuickRouteImport.update({
 const ReceiptRoute = ReceiptRouteImport.update({
   id: '/receipt',
   path: '/receipt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaleInvoiceRoute = SaleInvoiceRouteImport.update({
+  id: '/sale-invoice',
+  path: '/sale-invoice',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SectionsRoute = SectionsRouteImport.update({
@@ -125,8 +137,10 @@ export interface FileRoutesByFullPath {
   '/payment': typeof PaymentRoute
   '/pos': typeof PosRoute
   '/product-search': typeof ProductSearchRoute
+  '/purchase-invoice': typeof PurchaseInvoiceRoute
   '/quick': typeof QuickRoute
   '/receipt': typeof ReceiptRoute
+  '/sale-invoice': typeof SaleInvoiceRoute
   '/sections': typeof SectionsRoute
   '/services': typeof ServicesRoute
   '/splash': typeof SplashRoute
@@ -144,8 +158,10 @@ export interface FileRoutesByTo {
   '/payment': typeof PaymentRoute
   '/pos': typeof PosRoute
   '/product-search': typeof ProductSearchRoute
+  '/purchase-invoice': typeof PurchaseInvoiceRoute
   '/quick': typeof QuickRoute
   '/receipt': typeof ReceiptRoute
+  '/sale-invoice': typeof SaleInvoiceRoute
   '/sections': typeof SectionsRoute
   '/services': typeof ServicesRoute
   '/splash': typeof SplashRoute
@@ -164,8 +180,10 @@ export interface FileRoutesById {
   '/payment': typeof PaymentRoute
   '/pos': typeof PosRoute
   '/product-search': typeof ProductSearchRoute
+  '/purchase-invoice': typeof PurchaseInvoiceRoute
   '/quick': typeof QuickRoute
   '/receipt': typeof ReceiptRoute
+  '/sale-invoice': typeof SaleInvoiceRoute
   '/sections': typeof SectionsRoute
   '/services': typeof ServicesRoute
   '/splash': typeof SplashRoute
@@ -185,8 +203,10 @@ export interface FileRouteTypes {
     | '/payment'
     | '/pos'
     | '/product-search'
+    | '/purchase-invoice'
     | '/quick'
     | '/receipt'
+    | '/sale-invoice'
     | '/sections'
     | '/services'
     | '/splash'
@@ -204,8 +224,10 @@ export interface FileRouteTypes {
     | '/payment'
     | '/pos'
     | '/product-search'
+    | '/purchase-invoice'
     | '/quick'
     | '/receipt'
+    | '/sale-invoice'
     | '/sections'
     | '/services'
     | '/splash'
@@ -223,8 +245,10 @@ export interface FileRouteTypes {
     | '/payment'
     | '/pos'
     | '/product-search'
+    | '/purchase-invoice'
     | '/quick'
     | '/receipt'
+    | '/sale-invoice'
     | '/sections'
     | '/services'
     | '/splash'
@@ -243,8 +267,10 @@ export interface RootRouteChildren {
   PaymentRoute: typeof PaymentRoute
   PosRoute: typeof PosRoute
   ProductSearchRoute: typeof ProductSearchRoute
+  PurchaseInvoiceRoute: typeof PurchaseInvoiceRoute
   QuickRoute: typeof QuickRoute
   ReceiptRoute: typeof ReceiptRoute
+  SaleInvoiceRoute: typeof SaleInvoiceRoute
   SectionsRoute: typeof SectionsRoute
   ServicesRoute: typeof ServicesRoute
   SplashRoute: typeof SplashRoute
@@ -330,6 +356,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/purchase-invoice': {
+      id: '/purchase-invoice'
+      path: '/purchase-invoice'
+      fullPath: '/purchase-invoice'
+      preLoaderRoute: typeof PurchaseInvoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quick': {
       id: '/quick'
       path: '/quick'
@@ -342,6 +375,13 @@ declare module '@tanstack/react-router' {
       path: '/receipt'
       fullPath: '/receipt'
       preLoaderRoute: typeof ReceiptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sale-invoice': {
+      id: '/sale-invoice'
+      path: '/sale-invoice'
+      fullPath: '/sale-invoice'
+      preLoaderRoute: typeof SaleInvoiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sections': {
@@ -387,8 +427,10 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentRoute: PaymentRoute,
   PosRoute: PosRoute,
   ProductSearchRoute: ProductSearchRoute,
+  PurchaseInvoiceRoute: PurchaseInvoiceRoute,
   QuickRoute: QuickRoute,
   ReceiptRoute: ReceiptRoute,
+  SaleInvoiceRoute: SaleInvoiceRoute,
   SectionsRoute: SectionsRoute,
   ServicesRoute: ServicesRoute,
   SplashRoute: SplashRoute,

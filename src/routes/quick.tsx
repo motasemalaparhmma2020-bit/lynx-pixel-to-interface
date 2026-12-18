@@ -41,7 +41,9 @@ const RECENT = ["quick-sale", "collect-debt", "purchase-invoice"];
 function Quick() {
   const navigate = useNavigate();
   const run = (a: Action) => {
-    if (a.id === "quick-sale" || a.id === "sale-invoice") void navigate({ to: "/pos" });
+    if (a.id === "quick-sale") void navigate({ to: "/pos" });
+    else if (a.id === "sale-invoice") void navigate({ to: "/sale-invoice" });
+    else if (a.id === "purchase-invoice") void navigate({ to: "/purchase-invoice" });
     else if (a.id === "print-invoice") void navigate({ to: "/receipt" });
     else comingSoon(a.label);
   };
