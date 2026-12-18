@@ -14,6 +14,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CustomerRouteImport } from './routes/customer'
 import { Route as CustomizeRouteImport } from './routes/customize'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PaymentRouteImport } from './routes/payment'
@@ -49,6 +50,11 @@ const CustomizeRoute = CustomizeRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventoryRoute = InventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotificationsRoute = NotificationsRouteImport.update({
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/customer': typeof CustomerRoute
   '/customize': typeof CustomizeRoute
   '/dashboard': typeof DashboardRoute
+  '/inventory': typeof InventoryRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/payment': typeof PaymentRoute
@@ -131,6 +138,7 @@ export interface FileRoutesByTo {
   '/customer': typeof CustomerRoute
   '/customize': typeof CustomizeRoute
   '/dashboard': typeof DashboardRoute
+  '/inventory': typeof InventoryRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/payment': typeof PaymentRoute
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/customer': typeof CustomerRoute
   '/customize': typeof CustomizeRoute
   '/dashboard': typeof DashboardRoute
+  '/inventory': typeof InventoryRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/payment': typeof PaymentRoute
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/customer'
     | '/customize'
     | '/dashboard'
+    | '/inventory'
     | '/notifications'
     | '/onboarding'
     | '/payment'
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/customer'
     | '/customize'
     | '/dashboard'
+    | '/inventory'
     | '/notifications'
     | '/onboarding'
     | '/payment'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/customer'
     | '/customize'
     | '/dashboard'
+    | '/inventory'
     | '/notifications'
     | '/onboarding'
     | '/payment'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   CustomerRoute: typeof CustomerRoute
   CustomizeRoute: typeof CustomizeRoute
   DashboardRoute: typeof DashboardRoute
+  InventoryRoute: typeof InventoryRoute
   NotificationsRoute: typeof NotificationsRoute
   OnboardingRoute: typeof OnboardingRoute
   PaymentRoute: typeof PaymentRoute
@@ -273,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventory': {
+      id: '/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof InventoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notifications': {
@@ -361,6 +381,7 @@ const rootRouteChildren: RootRouteChildren = {
   CustomerRoute: CustomerRoute,
   CustomizeRoute: CustomizeRoute,
   DashboardRoute: DashboardRoute,
+  InventoryRoute: InventoryRoute,
   NotificationsRoute: NotificationsRoute,
   OnboardingRoute: OnboardingRoute,
   PaymentRoute: PaymentRoute,

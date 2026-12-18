@@ -13,19 +13,21 @@ export const Route = createFileRoute("/sections")({
       { name: "description", content: "الوصول السريع إلى جميع أقسام النظام." },
       { property: "og:title", content: "أقسام النظام | OYO Business OS" },
       { property: "og:description", content: "الوصول السريع إلى جميع أقسام النظام." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Sections,
 });
 
-type Section = { icon: LucideIcon; label: string; hint: string; to?: "/dashboard" | "/pos" | "/transactions" };
+type Section = { icon: LucideIcon; label: string; hint: string; to?: "/dashboard" | "/pos" | "/transactions" | "/inventory" };
 
 const SECTIONS: Section[] = [
   { icon: LayoutGrid, label: "لوحة التحكم", hint: "نظرة عامة على أداء اليوم", to: "/dashboard" },
   { icon: Calculator, label: "الكاشير (POS)", hint: "بيع سريع وإصدار الفواتير", to: "/pos" },
   { icon: ChartNoAxesColumn, label: "المبيعات", hint: "الفواتير وآخر العمليات", to: "/transactions" },
   { icon: Package, label: "المنتجات", hint: "الأصناف والأسعار" },
-  { icon: Boxes, label: "المخزون", hint: "الكميات والجرد" },
+  { icon: Boxes, label: "المخزون", hint: "الكميات والجرد", to: "/inventory" },
   { icon: ShoppingCart, label: "المشتريات", hint: "أوامر الشراء والموردون" },
   { icon: UsersRound, label: "العملاء", hint: "الحسابات والديون" },
   { icon: Landmark, label: "المحاسبة", hint: "الصناديق والقيود" },

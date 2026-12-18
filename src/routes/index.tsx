@@ -37,6 +37,7 @@ function Home() {
 
   const openService = (id: ServiceId) => {
     if (id === "pos") void navigate({ to: "/pos" });
+    else if (id === "inventory") void navigate({ to: "/inventory" });
     else comingSoon(SERVICES[id].label);
   };
 

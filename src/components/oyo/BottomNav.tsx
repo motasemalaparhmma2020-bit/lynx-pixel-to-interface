@@ -42,9 +42,9 @@ export function BottomNav({ active }: { active: NavTab }) {
           <Plus className="size-7" strokeWidth={2.5} />
         </Link>
       </div>
-      <button type="button" className={itemClass(active === "inventory")} onClick={() => comingSoon("المخزون")}>
+      <Link to="/inventory" className={itemClass(active === "inventory")}>
         <Item icon={<Boxes className="size-6" />} label="المخزون" />
-      </button>
+      </Link>
       <button type="button" className={itemClass(active === "reports")} onClick={() => comingSoon("التقارير")}>
         <Item icon={<ChartNoAxesColumn className="size-6" />} label="التقارير" />
       </button>
