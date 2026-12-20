@@ -51,6 +51,7 @@ function Services() {
     else if (id === "inventory") void navigate({ to: "/inventory" });
     else if (id === "sales") void navigate({ to: "/sale-invoice" });
     else if (id === "purchases") void navigate({ to: "/purchase-invoice" });
+    else if (id === "customers") void navigate({ to: "/customers" });
     else comingSoon(SERVICES[id].label);
   };
 

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/sections")({
   component: Sections,
 });
 
-type Section = { icon: LucideIcon; label: string; hint: string; to?: "/dashboard" | "/pos" | "/transactions" | "/inventory" | "/purchase-invoice" };
+type Section = { icon: LucideIcon; label: string; hint: string; to?: "/dashboard" | "/pos" | "/transactions" | "/inventory" | "/purchase-invoice" | "/customers" };
 
 const SECTIONS: Section[] = [
   { icon: LayoutGrid, label: "لوحة التحكم", hint: "نظرة عامة على أداء اليوم", to: "/dashboard" },
@@ -29,7 +29,7 @@ const SECTIONS: Section[] = [
   { icon: Package, label: "المنتجات", hint: "الأصناف والأسعار" },
   { icon: Boxes, label: "المخزون", hint: "الكميات والجرد", to: "/inventory" },
   { icon: ShoppingCart, label: "المشتريات", hint: "أوامر الشراء والموردون", to: "/purchase-invoice" },
-  { icon: UsersRound, label: "العملاء", hint: "الحسابات والديون" },
+  { icon: UsersRound, label: "العملاء", hint: "الحسابات والديون", to: "/customers" },
   { icon: Landmark, label: "المحاسبة", hint: "الصناديق والقيود" },
   { icon: Building2, label: "الفروع", hint: "إدارة الفروع" },
   { icon: UserRound, label: "الموظفين", hint: "الموظفون والصلاحيات" },

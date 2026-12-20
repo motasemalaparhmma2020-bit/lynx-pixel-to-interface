@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CustomerRouteImport } from './routes/customer'
+import { Route as CustomersRouteImport } from './routes/customers'
 import { Route as CustomizeRouteImport } from './routes/customize'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as InventoryRouteImport } from './routes/inventory'
@@ -42,6 +43,11 @@ const CartRoute = CartRouteImport.update({
 const CustomerRoute = CustomerRouteImport.update({
   id: '/customer',
   path: '/customer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomersRoute = CustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomizeRoute = CustomizeRouteImport.update({
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cart': typeof CartRoute
   '/customer': typeof CustomerRoute
+  '/customers': typeof CustomersRoute
   '/customize': typeof CustomizeRoute
   '/dashboard': typeof DashboardRoute
   '/inventory': typeof InventoryRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cart': typeof CartRoute
   '/customer': typeof CustomerRoute
+  '/customers': typeof CustomersRoute
   '/customize': typeof CustomizeRoute
   '/dashboard': typeof DashboardRoute
   '/inventory': typeof InventoryRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/cart': typeof CartRoute
   '/customer': typeof CustomerRoute
+  '/customers': typeof CustomersRoute
   '/customize': typeof CustomizeRoute
   '/dashboard': typeof DashboardRoute
   '/inventory': typeof InventoryRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cart'
     | '/customer'
+    | '/customers'
     | '/customize'
     | '/dashboard'
     | '/inventory'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cart'
     | '/customer'
+    | '/customers'
     | '/customize'
     | '/dashboard'
     | '/inventory'
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cart'
     | '/customer'
+    | '/customers'
     | '/customize'
     | '/dashboard'
     | '/inventory'
@@ -259,6 +271,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CartRoute: typeof CartRoute
   CustomerRoute: typeof CustomerRoute
+  CustomersRoute: typeof CustomersRoute
   CustomizeRoute: typeof CustomizeRoute
   DashboardRoute: typeof DashboardRoute
   InventoryRoute: typeof InventoryRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       path: '/customer'
       fullPath: '/customer'
       preLoaderRoute: typeof CustomerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customers': {
+      id: '/customers'
+      path: '/customers'
+      fullPath: '/customers'
+      preLoaderRoute: typeof CustomersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/customize': {
@@ -419,6 +439,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CartRoute: CartRoute,
   CustomerRoute: CustomerRoute,
+  CustomersRoute: CustomersRoute,
   CustomizeRoute: CustomizeRoute,
   DashboardRoute: DashboardRoute,
   InventoryRoute: InventoryRoute,
