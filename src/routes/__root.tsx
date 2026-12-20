@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "../components/ui/sonner";
 import { hydrateStore } from "../state/store";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CustomerSessionProvider } from "../state/CustomerSession";
 
 function NotFoundComponent() {
   return (
@@ -134,11 +135,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <CustomerSessionProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="mx-auto min-h-dvh w-full max-w-[480px] bg-background shadow-card">
         <Outlet />
       </div>
       <Toaster position="top-center" dir="rtl" />
+      </CustomerSessionProvider>
     </QueryClientProvider>
   );
 }

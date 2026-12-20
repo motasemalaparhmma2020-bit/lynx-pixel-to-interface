@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { CUSTOMERS } from "@/data/demo";
 import { customerSummary, filterCustomers } from "@/domain/customers";
+import { customerFormSchema } from "@/domain/customerForm";
 
 describe("customer display", () => {
+  it("requires a name and validates optional phone before saving contact data", () => {
+    expect(customerFormSchema.safeParse({ name: " ", phone: "" }).success).toBe(false);
+    expect(customerFormSchema.safeParse({ name: "عميل", phone: "invalid" }).success).toBe(false);
+    expect(customerFormSchema.parse({ name: " عميل ", phone: "" })).toEqual({ name: "عميل", phone: "" });
+    expect(customerFormSchema.safeParse({ name: "عميل", phone: "+967 777 123 456" }).success).toBe(true);
+  });
   it("counts named accounts and their outstanding demo balances without the cash customer", () => {
     expect(customerSummary(CUSTOMERS)).toEqual({ count: 4, owing: 3, receivables: 416300 });
   });

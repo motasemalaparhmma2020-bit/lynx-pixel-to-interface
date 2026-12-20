@@ -28,7 +28,9 @@ import { Route as SaleInvoiceRouteImport } from './routes/sale-invoice'
 import { Route as SectionsRouteImport } from './routes/sections'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SplashRouteImport } from './routes/splash'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as TransactionsRouteImport } from './routes/transactions'
+import { Route as SupportThreadIdRouteImport } from './routes/support.$threadId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -125,10 +127,20 @@ const SplashRoute = SplashRouteImport.update({
   path: '/splash',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TransactionsRoute = TransactionsRouteImport.update({
   id: '/transactions',
   path: '/transactions',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SupportThreadIdRoute = SupportThreadIdRouteImport.update({
+  id: '/$threadId',
+  path: '/$threadId',
+  getParentRoute: () => SupportRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -151,7 +163,9 @@ export interface FileRoutesByFullPath {
   '/sections': typeof SectionsRoute
   '/services': typeof ServicesRoute
   '/splash': typeof SplashRoute
+  '/support': typeof SupportRouteWithChildren
   '/transactions': typeof TransactionsRoute
+  '/support/$threadId': typeof SupportThreadIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -173,7 +187,9 @@ export interface FileRoutesByTo {
   '/sections': typeof SectionsRoute
   '/services': typeof ServicesRoute
   '/splash': typeof SplashRoute
+  '/support': typeof SupportRouteWithChildren
   '/transactions': typeof TransactionsRoute
+  '/support/$threadId': typeof SupportThreadIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -196,7 +212,9 @@ export interface FileRoutesById {
   '/sections': typeof SectionsRoute
   '/services': typeof ServicesRoute
   '/splash': typeof SplashRoute
+  '/support': typeof SupportRouteWithChildren
   '/transactions': typeof TransactionsRoute
+  '/support/$threadId': typeof SupportThreadIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -220,7 +238,9 @@ export interface FileRouteTypes {
     | '/sections'
     | '/services'
     | '/splash'
+    | '/support'
     | '/transactions'
+    | '/support/$threadId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -242,7 +262,9 @@ export interface FileRouteTypes {
     | '/sections'
     | '/services'
     | '/splash'
+    | '/support'
     | '/transactions'
+    | '/support/$threadId'
   id:
     | '__root__'
     | '/'
@@ -264,7 +286,9 @@ export interface FileRouteTypes {
     | '/sections'
     | '/services'
     | '/splash'
+    | '/support'
     | '/transactions'
+    | '/support/$threadId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -287,6 +311,7 @@ export interface RootRouteChildren {
   SectionsRoute: typeof SectionsRoute
   ServicesRoute: typeof ServicesRoute
   SplashRoute: typeof SplashRoute
+  SupportRoute: typeof SupportRouteWithChildren
   TransactionsRoute: typeof TransactionsRoute
 }
 
@@ -425,6 +450,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplashRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/transactions': {
       id: '/transactions'
       path: '/transactions'
@@ -432,8 +464,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TransactionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/support/$threadId': {
+      id: '/support/$threadId'
+      path: '/$threadId'
+      fullPath: '/support/$threadId'
+      preLoaderRoute: typeof SupportThreadIdRouteImport
+      parentRoute: typeof SupportRoute
+    }
   }
 }
+
+interface SupportRouteChildren {
+  SupportThreadIdRoute: typeof SupportThreadIdRoute
+}
+
+const SupportRouteChildren: SupportRouteChildren = {
+  SupportThreadIdRoute: SupportThreadIdRoute,
+}
+
+const SupportRouteWithChildren =
+  SupportRoute._addFileChildren(SupportRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -455,6 +505,7 @@ const rootRouteChildren: RootRouteChildren = {
   SectionsRoute: SectionsRoute,
   ServicesRoute: ServicesRoute,
   SplashRoute: SplashRoute,
+  SupportRoute: SupportRouteWithChildren,
   TransactionsRoute: TransactionsRoute,
 }
 export const routeTree = rootRouteImport

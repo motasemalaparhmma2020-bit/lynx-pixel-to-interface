@@ -37,3 +37,4 @@ use the editor.
 - Each phone screen is one flat route file in `src/routes/` built with `<Screen>`. Why: one file per screen maps directly to a Lynx page.
 - Entries whose screen is not built yet call `comingSoon()`. Why: never fake a feature.
 - Amounts render through `<Money>` and `formatAmount` with Latin digits. Why: consistent numbers across screens.
+- Customer records persist in Lovable Cloud with owner-scoped RLS and authenticated server functions; public demo browsing stays available without sign-in. Why: customer contact data must never become public or be stored only in the browser.
